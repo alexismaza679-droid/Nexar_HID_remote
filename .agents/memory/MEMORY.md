@@ -1,0 +1,1 @@
+- [Android build environment](android-build-environment.md) — Native Android code is kept under `android-app`; this container may lack the Android SDK, so Android Studio is the validation path.

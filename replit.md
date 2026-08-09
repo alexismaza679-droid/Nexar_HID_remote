@@ -1,8 +1,12 @@
-# [Project name]
+# NEXAR HID Bridge
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Native Android controller bridge in Kotlin and Jetpack Compose. Detects real Bluetooth/USB gamepads, reads input, maps it to a Switch-style internal test state, and clearly reports Android HID limitations.
 
 ## Run & Operate
+
+- Open `android-app` in Android Studio to sync, install, and run the native Android application.
+- Use a physical Android device for real Bluetooth and USB OTG controller testing.
+- The current Replit container does not include the Android SDK, so Android Studio is the supported local build environment.
 
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
 - `pnpm run typecheck` — full typecheck across all packages
@@ -22,23 +26,33 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `android-app/app/src/main/java/com/nexar/hidbridge/input` — Android InputDevice, KeyEvent, MotionEvent, and USB detection.
+- `android-app/app/src/main/java/com/nexar/hidbridge/mapping` — profiles, persistence, and mapping engine.
+- `android-app/app/src/main/java/com/nexar/hidbridge/switching` — internal Switch-style output state.
+- `android-app/app/src/main/java/com/nexar/hidbridge/hid` — HID preparation layer that never claims an unavailable connection.
+- `android-app/app/src/main/java/com/nexar/hidbridge/ui` — Compose screens and MVVM state.
+- `android-app/README.md` — Android Studio setup and version-one scope.
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The app deliberately stops at an internal Switch Controller Engine; it does not claim a Nintendo Switch connection.
+- Physical controller input comes from Android's InputDevice APIs, not simulated UI state.
+- Profiles are stored locally with DataStore Preferences and are independent of the Replit backend.
+- Bluetooth HID is represented as an explicit capability/preparation layer so unsupported Android devices report the limitation.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+NEXAR HID Bridge detects compatible Bluetooth and USB OTG gamepads, shows real buttons/axes/triggers, applies editable Xbox-to-Switch mappings, saves custom profiles, calibrates sticks, and provides a device diagnostic console.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+The user explicitly requested a native Kotlin Android application, not a web app, PWA, visual mockup, fake buttons, or a simulated Nintendo Switch connection.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Use Android Studio with an Android SDK installed to compile and install `android-app`.
+- Test controller input on physical hardware; emulators cannot validate Bluetooth/USB behavior.
+- Keep unsupported HID capabilities visible instead of silently falling back to a fake connection.
 
 ## Pointers
 

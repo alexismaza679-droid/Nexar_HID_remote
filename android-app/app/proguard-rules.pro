@@ -1,0 +1,1 @@
+# NEXAR HID Bridge keeps release shrinking disabled for the first native build.

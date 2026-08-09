@@ -1,0 +1,732 @@
+Crea un proyecto Android nativo real llamado:
+
+NEXAR HID Bridge
+
+Descripción:
+Universal controller bridge for Android
+
+IMPORTANTE:
+NO crear una página web.
+NO crear una PWA.
+NO crear una maqueta visual.
+NO crear botones falsos.
+Quiero un proyecto Android compilable e instalable.
+
+La aplicación debe estar desarrollada con:
+
+- Kotlin
+- Android SDK moderno
+- Jetpack Compose
+- Material 3
+- Arquitectura limpia MVVM
+- Código modular y mantenible
+
+Objetivo de la versión 1:
+
+Crear el núcleo funcional de un puente universal de controles.
+
+El flujo será:
+
+Mando físico Xbox / Bluetooth / USB OTG
+        ↓
+Android Input System
+        ↓
+NEXAR HID Bridge
+        ↓
+Mapping Engine
+        ↓
+Switch Controller Engine (modo interno de prueba)
+
+IMPORTANTE:
+En esta versión NO afirmar conexión real con Nintendo Switch.
+NO simular una conexión HID inexistente.
+Si Android no permite una función, mostrar la limitación claramente.
+
+==================================================
+
+FUNCIONES PRINCIPALES
+
+1. DETECCIÓN DE CONTROLADORES
+
+Crear un sistema ControllerManager.
+
+Debe detectar mandos reales usando:
+
+- Android InputDevice API
+- KeyEvent
+- MotionEvent
+- USB Host API
+
+Soportar:
+
+Bluetooth:
+
+- Xbox One Controller
+- Xbox Series Controller
+- Xbox Wireless Controller
+- Gamepads Bluetooth compatibles
+- Controles HID Android
+
+USB OTG:
+
+Detectar gamepads USB compatibles.
+
+Mostrar:
+
+- Nombre del dispositivo
+- Fabricante
+- Modelo
+- VID
+- PID
+- Tipo de conexión
+- Número de botones
+- Número de ejes
+
+Actualizar automáticamente cuando:
+
+- Se conecta un mando
+- Se desconecta un mando
+
+
+==================================================
+
+2. PANTALLA PRINCIPAL
+
+Crear interfaz oscura profesional.
+
+Nombre:
+
+NEXAR HID Bridge
+
+Mostrar tarjetas:
+
+ENTRADA
+
+Ejemplo:
+
+Xbox Wireless Controller
+
+● CONECTADO
+
+Bluetooth
+
+
+Si no hay mando:
+
+Sin controlador
+
+○ DESCONECTADO
+
+
+SALIDA
+
+Switch Controller Engine
+
+Estado:
+
+LISTO PARA PRUEBA
+
+
+NO mostrar:
+"Conectado a Nintendo Switch"
+
+porque todavía no existe.
+
+
+Botones:
+
+- Configurar mando
+- Probar controles
+- Crear perfil
+- Calibración
+- Diagnóstico
+- Ajustes
+
+
+==================================================
+
+3. TEST DEL CONTROLADOR
+
+Crear pantalla:
+
+Controller Test
+
+
+Debe leer datos reales del mando.
+
+Mostrar:
+
+Botones:
+
+A
+B
+X
+Y
+LB
+RB
+LT
+RT
+LS
+RS
+D-Pad
+View
+Menu
+
+
+Cuando el usuario pulse un botón físico debe cambiar en tiempo real.
+
+
+Mostrar sticks:
+
+
+Left Stick
+
+X:
+0.00
+
+Y:
+0.00
+
+
+Right Stick
+
+X:
+0.00
+
+Y:
+0.00
+
+
+Gatillos:
+
+LT:
+0%
+
+RT:
+0%
+
+
+Crear una representación visual de un mando,
+pero solamente como monitor del mando físico.
+
+
+==================================================
+
+4. SISTEMA DE MAPEADO
+
+Crear módulo:
+
+mapping
+
+
+Clases:
+
+MappingEngine
+
+ControllerProfile
+
+MappingRepository
+
+
+Perfil inicial:
+
+Nintendo Switch Standard
+
+
+Mapeo:
+
+Xbox A -> Switch B
+
+Xbox B -> Switch A
+
+Xbox X -> Switch Y
+
+Xbox Y -> Switch X
+
+Xbox LB -> Switch L
+
+Xbox RB -> Switch R
+
+Xbox LT -> Switch ZL
+
+Xbox RT -> Switch ZR
+
+Xbox View -> Switch -
+
+Xbox Menu -> Switch +
+
+DPad -> DPad
+
+Left Stick -> Left Stick
+
+Right Stick -> Right Stick
+
+
+==================================================
+
+5. EDITOR DE MAPEO
+
+Crear pantalla:
+
+Mapping Editor
+
+
+Mostrar tabla:
+
+
+Xbox Button       Switch Output
+
+
+A                 B
+
+B                 A
+
+X                 Y
+
+Y                 X
+
+
+Permitir cambiar asignaciones.
+
+
+Botones:
+
+Guardar perfil
+
+Restaurar predeterminado
+
+
+==================================================
+
+6. SISTEMA DE PERFILES
+
+Crear perfiles personalizados.
+
+
+Guardar:
+
+- botones
+- ejes
+- sensibilidad
+- deadzones
+- inversión X
+- inversión Y
+- configuración gatillos
+
+
+Guardar localmente usando:
+
+DataStore Preferences
+
+
+Ejemplos:
+
+Nintendo Switch
+
+Switch Pro
+
+Xbox
+
+Personalizado
+
+Prueba
+
+
+==================================================
+
+7. CALIBRACIÓN
+
+Crear:
+
+CalibrationManager
+
+
+Permitir calibrar:
+
+- Stick izquierdo
+- Stick derecho
+- LT
+- RT
+
+
+Opciones:
+
+Centro
+
+Deadzone
+
+Máximo
+
+Sensibilidad
+
+Invertir X
+
+Invertir Y
+
+
+Botón:
+
+CALIBRAR AUTOMÁTICAMENTE
+
+
+Usar datos reales del controlador.
+
+
+==================================================
+
+8. SWITCH CONTROLLER ENGINE
+
+Crear módulo:
+
+switch
+
+
+Clase:
+
+SwitchControllerState
+
+
+Debe contener:
+
+Botones Switch
+
+Ejes Switch
+
+Gatillos
+
+
+Ejemplo:
+
+
+Button A:
+pressed true
+
+
+Left Stick:
+
+x:
+0.45
+
+y:
+-0.20
+
+
+Esta capa será usada posteriormente por Bluetooth HID.
+
+
+==================================================
+
+9. BLUETOOTH HID PREPARACIÓN
+
+Crear módulo:
+
+hid
+
+
+Clases:
+
+
+BluetoothHidManager
+
+HidReport
+
+HidDeviceManager
+
+
+Preparar arquitectura para:
+
+BluetoothHidDevice
+
+
+Funciones:
+
+registerApp()
+
+connect()
+
+sendReport()
+
+disconnect()
+
+release()
+
+
+IMPORTANTE:
+
+No fingir conexión.
+
+Si no está disponible:
+
+
+Mostrar:
+
+"Bluetooth HID Device no disponible en este dispositivo Android."
+
+
+==================================================
+
+10. USB OTG
+
+Crear:
+
+UsbControllerManager
+
+
+Usar:
+
+Android USB Host API
+
+
+Detectar:
+
+- USB device
+- VID
+- PID
+- interfaces
+
+
+Solicitar permisos correctamente.
+
+
+Mostrar errores:
+
+"Permiso USB rechazado."
+
+"Dispositivo no compatible."
+
+
+==================================================
+
+11. DIAGNÓSTICO
+
+Crear pantalla:
+
+NEXAR DEVICE DIAGNOSTIC
+
+
+Mostrar:
+
+
+Android Version
+
+Bluetooth:
+
+Disponible / No disponible
+
+
+Bluetooth HID:
+
+Disponible / No disponible
+
+
+USB Host:
+
+Disponible / No disponible
+
+
+Gamepad API:
+
+Disponible
+
+
+==================================================
+
+12. LOG DE DESARROLLO
+
+Crear:
+
+Developer Console
+
+
+Mostrar eventos:
+
+Ejemplo:
+
+
+[20:10:01]
+Controller connected
+
+
+[20:10:03]
+Xbox Controller detected
+
+
+[20:10:05]
+Button A pressed
+
+
+[20:10:05]
+Mapping A -> Switch B
+
+
+
+Botones:
+
+Copiar log
+
+Limpiar log
+
+
+==================================================
+
+13. NAVEGACIÓN
+
+Crear navegación inferior:
+
+
+Inicio
+
+Controlador
+
+Mapeo
+
+Perfiles
+
+Diagnóstico
+
+
+==================================================
+
+14. PERMISOS
+
+Solo pedir:
+
+
+Bluetooth permissions Android moderno.
+
+USB permissions.
+
+
+NO pedir:
+
+Contactos
+
+SMS
+
+Cámara
+
+Micrófono
+
+Archivos personales
+
+
+==================================================
+
+15. PRUEBAS AUTOMÁTICAS
+
+Crear tests:
+
+
+MappingEngineTest
+
+ProfileRepositoryTest
+
+CalibrationTest
+
+AxisConversionTest
+
+ButtonMappingTest
+
+HidReportTest
+
+
+==================================================
+
+16. ESTRUCTURA DEL PROYECTO
+
+
+com.nexar.hidbridge
+
+
+input/
+
+ ControllerManager.kt
+
+ BluetoothController.kt
+
+ UsbControllerManager.kt
+
+ InputEventProcessor.kt
+
+
+mapping/
+
+ MappingEngine.kt
+
+ ControllerProfile.kt
+
+ MappingRepository.kt
+
+
+switch/
+
+ SwitchControllerState.kt
+
+ SwitchHidProfile.kt
+
+
+hid/
+
+ BluetoothHidManager.kt
+
+ HidReport.kt
+
+
+calibration/
+
+ CalibrationManager.kt
+
+
+diagnostics/
+
+ DiagnosticManager.kt
+
+
+ui/
+
+ HomeScreen.kt
+
+ ControllerScreen.kt
+
+ MappingScreen.kt
+
+ ProfileScreen.kt
+
+ DiagnosticScreen.kt
+
+
+==================================================
+
+REQUISITOS FINALES:
+
+
+La aplicación debe:
+
+- Compilar correctamente.
+- Instalarse en Android.
+- Abrir sin errores.
+- Detectar mandos reales.
+- Leer botones reales.
+- Leer sticks reales.
+- Leer gatillos reales.
+- Guardar perfiles.
+- Permitir remapeo.
+- Tener arquitectura preparada para HID.
+
+
+Prioridad absoluta:
+
+FUNCIONALIDAD REAL > DISEÑO
+
+
+Si alguna función no es posible en Android normal:
+
+NO inventarla.
+
+Implementar detección de compatibilidad y mostrar el motivo.
+
+Crear una base profesional lista para futuras versiones.
+
+Nombre final:
+
+NEXAR HID Bridge
